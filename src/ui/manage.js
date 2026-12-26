@@ -44,7 +44,7 @@ const FB = {
     ${l.map(u => btn(`${pic(`u:${u.id}`)}<span class="grow"><b>${esc(u.name)}</b><small>skill ${levelOf(u.sk[st.lab])} · ${Object.keys(LABORS).filter(k => u.lab[k]).length} labours in all</small></span><span class="tick ${u.lab[st.lab] ? 'on' : ''}">${u.lab[st.lab] ? ic('check') : ''}</span>`, 'fllab', { k: u.id, cls: 'li' })).join('')}`;
   },
   squads(G) {
-    return `${G.squads.map(s => { const m = menOf(G, s); return `<div class="box"><div class="row"><b class="grow">${esc(s.n)}</b>${btn('Manage', 'squad', { k: s.id })}</div><p class="dim">${m.length} serving, ${UNIFORMS[s.uni].n.toLowerCase()} kit. Orders: ${ORDERS[s.order.k].toLowerCase()}.</p><div class="row">${m.map(u => pic(`u:${u.id}`)).join('')}</div></div>`; }).join('') || '<p>You have no squads. Raiders come sooner or later.</p>'}${btn('Raise a new squad', 'sqnew', { cls: 'pri wide' })}
+    return `${G.squads.map(s => { const m = menOf(G, s); return `<div class="box"><div class="row"><b class="grow">${esc(s.n)}</b>${btn('Manage', 'squad', { k: s.id })}</div><p class="dim">${m.length} serving, ${UNIFORMS[s.uni].n.toLowerCase()} kit. Orders: ${ORDERS[s.order.k].toLowerCase()}.</p><div class="row wrap">${m.map(u => pic(`u:${u.id}`)).join('')}</div></div>`; }).join('') || '<p>You have no squads. Raiders come sooner or later.</p>'}${btn('Raise a new squad', 'sqnew', { cls: 'pri wide' })}
     <h3>To arm a squad</h3><p class="dim">Folk take arms from any stockpile. Make them at a smithy, or buy them. Mark a barracks so that squads can spar, and set up training posts.</p>`;
   },
   health(G) {
