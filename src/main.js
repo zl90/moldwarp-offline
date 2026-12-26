@@ -358,5 +358,4 @@ window.moldwarp = app;
 size();
 requestAnimationFrame(frame);
 Setup.title();
-if (app.invited()) fire({ dataset: {} }, 'online');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

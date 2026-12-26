@@ -34,8 +34,9 @@ export async function title() {
     btn('Create a new world', 'new', { cls: last ? 'full-w' : 'pri full-w' }),
     w ? btn(`Return to ${esc(w.name)}`, 'oldworld', { cls: 'full-w' }) : '',
     slots.length > 1 ? btn('Other saves', 'slots', { cls: 'full-w' }) : '',
-    btn('The shared war<small>One world map, with other players or on this device</small>', 'online', { cls: 'full-w' }),
+    btn('The war for the land<small>March over the world map, alone against the warlords</small>', 'online', { cls: 'full-w' }),
     btn('Import a save', 'import'), btn('How to play', 'thelp'),
+    '<a class="full-w" href="https://zl90.github.io/moldwarp/">Play online with others</a>',
   ].join('');
 }
 async function slotsScreen() {

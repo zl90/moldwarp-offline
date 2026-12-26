@@ -1,33 +1,23 @@
 {
-  "name": "moldwarp",
+  "name": "moldwarp-offline",
   "version": "3.2.0",
   "private": true,
   "type": "module",
-  "description": "An original woodland colony simulation for mobile browsers",
+  "description": "The offline edition of Moldwarp, a woodland colony simulation for mobile browsers",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "lint": "eslint .",
     "test": "node --test test/*.test.js",
-    "server": "node server/main.mjs",
     "e2e": "node scripts/touch-check.cjs",
     "war": "node scripts/war-check.cjs",
-    "four": "node scripts/four.cjs",
-    "load": "node scripts/load.mjs",
     "audit": "node scripts/ui-audit.cjs",
     "soak": "node scripts/soak.mjs",
     "years": "node scripts/years.mjs",
-    "storm": "node scripts/storm.mjs",
-    "together": "node scripts/together.mjs",
-    "weather": "node scripts/weather.mjs",
     "squares": "node scripts/squares.mjs",
-    "engines": "node scripts/engines.mjs",
-    "upgrade": "node scripts/upgrade-check.cjs"
+    "engines": "node scripts/engines.mjs"
   },
   "devDependencies": {
     "eslint": "^9.39.5",
     "playwright": "^1.66.1"
-  },
-  "dependencies": {
-    "ws": "^8.23.4"
   }
 }

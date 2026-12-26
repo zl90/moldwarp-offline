@@ -1,12 +1,16 @@
 # Handoff
 
+This repository is the offline edition. The online game is in `zl90/moldwarp`, and its code went its own way after version 3.2.0. The core still knows guilds and other players, but no page here shows them.
+
+Both games share one web address and one IndexedDB. Do not change the name of the database or of the caches (`mwalone-`) without a look at the other game.
+
 ## The brief
 
 Moldwarp is a mobile-first colony simulation with the depth of the classics of the genre. It has pixel art, ASCII graphics, a world generator and a simulated history. It must stay an original game. Do not add names, art, text or plots from other games or books.
 
 ## Conventions
 
-- The game uses plain ES modules, with no build step. Only the server has a runtime dependency, `ws`.
+- The game uses plain ES modules, with no build step.
 - `G` is the whole settlement state. The fields in `RUNTIME` (`src/sim/core.js`) are rebuilt on load and never saved. All other fields must survive a structured clone, so do not store functions in them.
 - A tile index is `x + y * 96 + z * 9216`. Level 23 is ordinary ground.
 - Jobs live on the creature (`u.job`). Always end a job through `release(G, u)` or `jobDone(u)`, so that reserved goods and workers become free.
@@ -42,9 +46,7 @@ Moldwarp is a mobile-first colony simulation with the depth of the classics of t
 - `src/realm/guild.js` holds the guilds and the right to build in the burrow of another player. A person without a burrow is a side with `seat: null`.
 - `mayBuild` in that file is the only rule for this right, and `link.mayBuild` repeats it for the page. When the right ends, `roles` in `src/realm/core.js` sends the helper home at once.
 - Only friends receive the `peers` message with names and places. An attacker must not learn where the defender looks.
-- `src/ui/guild.js` holds the guild pages, the names over the map and the glowing marks.
 - `src/sim/field.js` makes the ground of a square. The same square always gives the same ground.
-- The version in `src/version.js` and in `package.json` must be equal. A server refuses a page with another version, because the two would not stay in step.
 - A map is thrown out of step by any change to the simulation. Raise the version when you change `src/sim/`, `src/realm/` or `src/data/`.
 - Browsers round `Math.cbrt`, `Math.log2`, `Math.hypot` and similar functions differently. The simulation uses the exact ones in `src/rng.js`, and the lint refuses the others.
 - The realm and each burrow are saved at different moments. After a crash, `settle` and `resume` in `src/realm/core.js` make them agree.
@@ -54,13 +56,7 @@ Moldwarp is a mobile-first colony simulation with the depth of the classics of t
 - `npm test` covers worlds, histories, every recipe, every building, fluids, cave-ins, machines, trade, combat, care, burial, saves and long scripted games.
 - `test/tales.test.js` covers the five stories. `tell(G)` in `test/tell.js` starts all of them at once for the browser checks.
 - `test/castle.test.js` covers the plans, the works and fighting from walls. `setDown` and `rush` in `test/tell.js` raise a building at once.
-- `test/field.test.js`, `test/realm.test.js`, `test/guild.test.js` and `test/server.test.js` cover battles, the realm, the guilds and the server. `test/realm-kit.js` has players and a clock for them.
-- `npm run war` plays the shared war through real touches. With `-- --server` it plays two people on a server.
-- `WITH=firefox,webkit npm run war -- --server` gives each of the two people another browser. First run `npx playwright install firefox webkit`.
-- `npm run war -- --guild` plays three people with their own accounts in one burrow, from the invitation link to the end of the right to build.
-- `npm run war -- --allies` plays two phones on one account, a friend beside them, and a line that dies in the middle of a battle.
-- `npm run together` and `npm run weather` test play in company and play over bad lines. Give `together` the kinds, the first seed and the number of seeds.
-- `npm run years`, `soak`, `storm`, `together`, `weather`, `squares`, `engines` and `upgrade` are long checks for rare faults. Run them before a release that changes the simulation, the realm or the server.
+- `npm run years`, `soak`, `squares` and `engines` are long checks for rare faults. Run them before a release that changes the simulation, the realm or the server.
 - `check(G)` in `test/helpers.js` finds leaked reservations, lost items and broken numbers.
 - `npm run e2e` plays through real touches on an emulated phone.
 - `npm run audit` presses each kind of control in ten layouts. It reports covered, small or cut-off controls, spilled text, faint text and odd words.

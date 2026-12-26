@@ -84,7 +84,7 @@ function look() {
 async function warScreens({ p, tap, check }) {
   const until = (fn, ms = 60000) => p.waitForFunction(fn, null, { timeout: ms, polling: 60 }), run = fn => p.evaluate(fn);
   await run(() => moldwarp.leaveGame()); await p.reload(); await p.waitForSelector('[data-a=online]');
-  await tap('[data-a=online]'); await p.waitForSelector('#saddr'); await check('war door');
+  await tap('[data-a=online]'); await p.waitForSelector('[data-a=r_new]'); await check('war door');
   await tap('[data-a=r_new]'); await p.waitForTimeout(60); await check('war realm grows');
   await until(() => document.querySelector('.warscr'), 120000); await check('war map, no burrow');
   await tap('[data-a=r_spot]'); await check('war place'); await tap('[data-a=r_settle]'); await check('war prepare'); await tap('[data-a=embark]');
